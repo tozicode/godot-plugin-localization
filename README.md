@@ -125,17 +125,64 @@ text_key = "msg_attack"
 theme_style = "small"
 ```
 
-### `label_settings` についての注意
+### `label_settings` は使わない
 
-`LocalizedRichTextLabel` は歴史的経緯で `label_settings` プロパティを残している (BBCode への変換による文字修飾の適用)。ただし Theme での文字修飾統合方針に従い、新規実装では `label_settings` を使わず、装飾はすべて Theme に書くことを推奨する。
+LocalizedRichTextLabel は `label_settings` を扱わない。文字修飾は Theme に書く方針のため。
+
+### Theme に書くべき RichTextLabel 用の装飾プロパティ
+
+Godot の Theme は Control クラス間で装飾エントリを継承しないため、`Label/colors/...` や `Label/constants/...` を書いても RichTextLabel には効かない。RichTextLabel 側の装飾は以下のように書く:
+
+- 色: `RichTextLabel/colors/default_color`
+- アウトライン色: `RichTextLabel/colors/font_outline_color`
+- アウトラインサイズ: `RichTextLabel/constants/outline_size`
+- 影色: `RichTextLabel/colors/font_shadow_color`
+- 影オフセット: `RichTextLabel/constants/shadow_offset_x` / `shadow_offset_y`
+- 影のアウトラインサイズ: `RichTextLabel/constants/shadow_outline_size`
+
+フォント/フォントサイズは Theme ルートの `default_font` / `default_font_size` が RichTextLabel にも自動適用されるため、Label 側と個別に指定する必要はない。
+
+### バッククォート区間の数字専用フォント
+
+`number_theme_style` に「言語非依存 Theme」のスタイル名 (例: `"number"`) を指定すると、テキスト中の <code>&#96;+6&#96;</code> のようなバッククォート区間だけをその Theme のフォント (Playfair 等) に置換する。
+
+```
+[node name="Damage" type="RichTextLabel" parent="."]
+script = ExtResource("res://addons/localization/localized_rich_text_label.gd")
+theme_style = "body"
+number_theme_style = "number"
+```
+
+```gdscript
+label.set_formatted_text("攻撃力`+6`")
+# → "攻撃力[font=<number_font>][font_size=N]+6[/font_size][/font]"
+```
+
+動的にテキストを設定する場合は `text = ...` ではなく `set_formatted_text(...)` を使う (キャッシュされ、言語切替時に自動で再整形される)。
 
 ## 言語非依存の Theme
 
-特定のフォント/装飾を使いたいが**言語切替の対象外**としたい場合 (例: 数字専用のフォント) は、Localization の `theme_styles` には登録せず、単独の `.tres` を作って **`theme` プロパティで直接** 割り当てる。
+特定のフォント/装飾を使いたいが**言語切替の対象外**としたい場合 (例: 数字専用のフォント) は、以下の 2 通りの方法がある。
+
+### 方法 1: `theme_styles_shared` に登録して `get_theme(style)` から参照する
+
+言語別 Theme と同じインタフェースで参照できるようにしたい場合はこちら。プロジェクト設定 `localization/theme_styles_shared` にスタイル名を追加し、`res://themes/theme_<style>.tres` (言語サフィックスなしの 1 ファイル) を配置する。
 
 ```
-res://themes/theme_numeric.tres         ## 言語非依存 (Jacquard フォント)
+res://themes/theme_number.tres          ## 言語非依存 (Playfair)
 ```
+
+```
+# project.godot
+[localization]
+theme_styles_shared=PackedStringArray("number")
+```
+
+登録すると `Localization.get_theme("number")` で参照可能になり、`LocalizedLabel` / `LocalizedRichTextLabel` の `theme_style` / `number_theme_style` でも指定できる。
+
+### 方法 2: `theme` プロパティで直接割り当てる
+
+`Localization` の仕組みに乗せず単発で使いたい場合はこちら。
 
 ```
 [node name="HpLabel" type="Label" parent="."]
@@ -143,7 +190,7 @@ theme = ExtResource("res://themes/theme_numeric.tres")
 text = "300/300"
 ```
 
-スタイル別言語別 Theme を生成する Localization の仕組みに**乗せない**ことが重要。乗せると `res://themes/theme_numeric_ja.tres` などのファイルが要求されてしまう。
+`theme_styles` に登録すると `res://themes/theme_numeric_<lang>.tres` が言語別に要求されるため、単一ファイルで済ませたい場合は `theme_styles` には**乗せない**。
 
 ## バリエーション (派生スタイル)
 
