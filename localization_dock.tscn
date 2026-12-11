@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://xfl3ks4kjvpw"]
 
-[ext_resource type="Script" path="res://addons/localization/localization_dock.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c885m2rfrdc8i" path="res://addons/localization/localization_dock.gd" id="1_script"]
 
-[node name="LocalizationDock" type="VBoxContainer"]
+[node name="LocalizationDock" type="VBoxContainer" unique_id=460549100]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -10,91 +10,89 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 
-[node name="LabelStatistics" type="Label" parent="."]
+[node name="LabelStatistics" type="Label" parent="." unique_id=210755342]
 layout_mode = 2
 text = "Statistics"
 
-[node name="ItemCount" type="HBoxContainer" parent="."]
+[node name="ItemCount" type="HBoxContainer" parent="." unique_id=235734598]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="ItemCount"]
+[node name="Label" type="Label" parent="ItemCount" unique_id=590640726]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Item Count"
 
-[node name="LineEdit" type="LineEdit" parent="ItemCount"]
+[node name="LineEdit" type="LineEdit" parent="ItemCount" unique_id=661952188]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "0"
 alignment = 2
 editable = false
 
-[node name="HSeparator" type="HSeparator" parent="."]
+[node name="HSeparator" type="HSeparator" parent="." unique_id=51623815]
 layout_mode = 2
 
-[node name="LabelScan" type="Label" parent="."]
+[node name="LabelScan" type="Label" parent="." unique_id=291229233]
 layout_mode = 2
 text = "Scan"
 
-[node name="ScanPath" type="HBoxContainer" parent="."]
+[node name="ScanPath" type="HBoxContainer" parent="." unique_id=1786020394]
 layout_mode = 2
 
-[node name="LineEdit" type="LineEdit" parent="ScanPath"]
+[node name="LineEdit" type="LineEdit" parent="ScanPath" unique_id=1785259293]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "res://path/to/resources"
 
-[node name="ButtonScan" type="Button" parent="ScanPath"]
+[node name="ButtonScan" type="Button" parent="ScanPath" unique_id=1814053312]
 layout_mode = 2
 text = "スキャン"
 
-[node name="KeyFormat" type="HBoxContainer" parent="."]
+[node name="KeyFormat" type="HBoxContainer" parent="." unique_id=1919387569]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="KeyFormat"]
+[node name="Label" type="Label" parent="KeyFormat" unique_id=67779009]
 layout_mode = 2
 text = "Key Format"
 
-[node name="LineEdit" type="LineEdit" parent="KeyFormat"]
+[node name="LineEdit" type="LineEdit" parent="KeyFormat" unique_id=1539606780]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "item:{basename}:[name,description]"
 
-[node name="ScanResult" type="Label" parent="."]
-layout_mode = 2
-text = ""
-
-[node name="HSeparator2" type="HSeparator" parent="."]
+[node name="ScanResult" type="Label" parent="." unique_id=190088502]
 layout_mode = 2
 
-[node name="LabelRemove" type="Label" parent="."]
+[node name="HSeparator2" type="HSeparator" parent="." unique_id=1912655395]
+layout_mode = 2
+
+[node name="LabelRemove" type="Label" parent="." unique_id=576260390]
 layout_mode = 2
 text = "Remove"
 
-[node name="RemoveItems" type="HBoxContainer" parent="."]
+[node name="RemoveItems" type="HBoxContainer" parent="." unique_id=1242466437]
 layout_mode = 2
 
-[node name="LineEdit" type="LineEdit" parent="RemoveItems"]
+[node name="LineEdit" type="LineEdit" parent="RemoveItems" unique_id=1947256540]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Prefix"
 
-[node name="Button" type="Button" parent="RemoveItems"]
+[node name="Button" type="Button" parent="RemoveItems" unique_id=1090390636]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "削除"
 
-[node name="HSeparator3" type="HSeparator" parent="."]
+[node name="HSeparator3" type="HSeparator" parent="." unique_id=1676370665]
 layout_mode = 2
 
-[node name="LabelTheme" type="Label" parent="."]
+[node name="LabelTheme" type="Label" parent="." unique_id=382277610]
 layout_mode = 2
 text = "Theme"
 
-[node name="ButtonGenerateThemes" type="Button" parent="."]
+[node name="ButtonGenerateThemes" type="Button" parent="." unique_id=1970083964]
 layout_mode = 2
 text = "Theme ファイル生成"
 
-[node name="ThemeResult" type="Label" parent="."]
+[node name="ThemeResult" type="Label" parent="." unique_id=1710639686]
 layout_mode = 2
-text = ""
