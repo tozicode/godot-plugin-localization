@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://xfl3ks4kjvpw"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://c885m2rfrdc8i" path="res://addons/localization/localization_dock.gd" id="1_script"]
+[ext_resource type="Script" path="res://addons/localization/localization_dock.gd" id="1_script"]
 
 [node name="LocalizationDock" type="VBoxContainer" unique_id=460549100]
 anchors_preset = 15

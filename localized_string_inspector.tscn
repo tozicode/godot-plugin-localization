@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cha5nll0xb8r2"]
+[gd_scene format=3]
 
 [sub_resource type="LabelSettings" id="LabelSettings_error"]
 font_color = Color(1, 0, 0, 1)
