@@ -21,6 +21,13 @@ var theme_style: String = "":
 		_apply_style_theme()
 
 
+## theme_style 指定時の theme はスクリプトが管理するため、シーンに保存しない。
+## （@tool のためエディタ上でも theme が代入され、保存時に焼き込まれてしまうのを防ぐ）
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "theme" and not theme_style.is_empty():
+		property.usage &= ~PROPERTY_USAGE_STORAGE
+
+
 func _ready():
 	update_text_by_key()
 	_apply_style_theme()
